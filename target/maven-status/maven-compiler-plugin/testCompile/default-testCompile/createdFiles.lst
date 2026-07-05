@@ -1,0 +1,4 @@
+com\miniarm\service\impl\EnvironmentServiceImplTest.class
+com\miniarm\service\impl\AuthServiceImplTest.class
+com\miniarm\service\impl\DeploymentServiceImplTest.class
+com\miniarm\support\TestFixtures.class

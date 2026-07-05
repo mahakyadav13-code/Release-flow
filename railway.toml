@@ -1,0 +1,17 @@
+# Railway deployment config for ReleaseFlow.
+# Railway auto-detects the Dockerfile, but pinning these settings keeps deploys
+# deterministic across redeploys.
+
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+# Use Spring Boot Actuator's /actuator/health if you enable actuator;
+# until then the app responds on /v3/api-docs (public) which proves the JVM is up.
+healthcheckPath = "/v3/api-docs"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
+# Single instance is enough for the demo; bump for prod traffic.
+numReplicas = 1
