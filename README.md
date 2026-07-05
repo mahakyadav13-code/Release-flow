@@ -1,127 +1,273 @@
-# ReleaseFlow
+# 🚀 ReleaseFlow
 
-Live Project Link : https://releaseflow-production.up.railway.app/#/
+## Enterprise Automated Release Management Platform
 
-> Enterprise Automated Release Management Platform — deploy, monitor, rollback,
-> and audit your releases with full role-based workflow automation.
+> **Secure • Reliable • Scalable • Production Ready**
 
-ReleaseFlow is a multi-tenant Spring Boot + React application for orchestrating
-software deployments across DEV / STAGING / PROD environments with a clear
-lifecycle, rollback flow, and append-only audit trail.
+ReleaseFlow is an enterprise-grade Release Management Platform built to
+simplify and automate the software deployment lifecycle. It enables
+teams to plan, approve, deploy, monitor, and roll back releases across
+multiple environments through a secure, role-based workflow.
 
-## Stack
+**🌐 Live Demo:** https://releaseflow-production.up.railway.app/#/
 
-| Layer        | Tech                                                         |
-|--------------|--------------------------------------------------------------|
-| Backend      | Java 17 · Spring Boot 3.2 · Spring Security · Spring Data JPA · Hibernate |
-| Persistence  | MySQL 8 (production) · H2 (tests)                             |
-| Auth         | JWT (HS256) — access + refresh tokens, BCrypt hashing         |
-| API docs     | springdoc-openapi (Swagger UI at `/swagger-ui.html`)          |
-| Frontend     | React 18 · TypeScript · Vite · Tailwind · shadcn-style UI · Framer Motion · Recharts |
-| Tests        | JUnit 5 · Mockito · AssertJ                                   |
-| Build / Deploy | Maven (with `mvnw` wrapper) · Docker · Railway              |
+------------------------------------------------------------------------
 
-## Project structure
+# ✨ Key Features
 
-```
-miniarm/                   <- repo root (legacy folder name retained)
-├── pom.xml                <- artifactId: releaseflow
-├── Dockerfile             <- multi-stage, runs as non-root
-├── railway.toml           <- Railway deploy config
-├── DEPLOYMENT.md          <- step-by-step deploy guide
-├── src/main/java/com/miniarm/   <- Java packages kept stable for source compatibility
-├── src/main/resources/
-│   ├── application.properties        <- defaults (MySQL releaseflow DB)
-│   └── application-prod.properties   <- Railway prod profile
-├── src/test/...                       <- JUnit 5 + Mockito (26 tests)
-└── frontend/                          <- Vite + React + Tailwind app
-```
+-   🔐 JWT Authentication & Refresh Tokens
+-   👥 Role-Based Access Control (RBAC)
+-   🏢 Multi-Tenant Organization Support
+-   🚀 Release Lifecycle Management
+-   🌍 DEV / STAGING / PROD Environment Management
+-   🔄 Rollback Support
+-   📝 Immutable Audit Trail
+-   📊 Analytics Dashboard
+-   📡 REST APIs
+-   📖 Swagger / OpenAPI Documentation
+-   🐳 Docker Support
+-   ☁️ Railway Deployment
 
-> Note: the Maven `groupId` is `com.miniarm` and the Java package root is
-> `com.miniarm.*`. These are kept stable on purpose to avoid invalidating
-> references during the rename. Everything user-facing — Maven artifact name,
-> JWT issuer, Spring config prefix, Swagger metadata, frontend storage keys,
-> branding — is `releaseflow`.
+------------------------------------------------------------------------
 
-## Running locally
+# 🏗 System Architecture
 
-### Backend
-
-Prerequisites: JDK 17 and a MySQL server on `localhost:3306`.
-
-```powershell
-# 1. Create the database (one-time)
-mysql -uroot -p -e "CREATE DATABASE releaseflow CHARACTER SET utf8mb4"
-
-# 2. Boot the API
-.\mvnw.cmd spring-boot:run
+``` text
+                 User
+                  │
+                  ▼
+          React + TypeScript
+                  │
+                  ▼
+      Spring Boot REST API
+                  │
+      ┌───────────┼────────────┐
+      ▼           ▼            ▼
+ Authentication Release Engine Audit Service
+      │           │            │
+      └───────────┼────────────┘
+                  ▼
+               MySQL
 ```
 
-The app comes up on http://localhost:8080. If 8080 is taken on Windows (PEM,
-XAMPP, etc.), run on another port:
+------------------------------------------------------------------------
 
-```powershell
-.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--server.port=8090"
+# 🔄 Release Workflow
+
+``` text
+Draft
+  │
+Pending Review
+  │
+Approved
+  │
+Deploying
+  │
+Deployed
+  │
+Rollback (if required)
 ```
 
-### Frontend
+------------------------------------------------------------------------
 
-```powershell
+# 💻 Technology Stack
+
+## Backend
+
+-   Java 17
+-   Spring Boot 3.2
+-   Spring Security
+-   Spring Data JPA
+-   Hibernate
+
+## Frontend
+
+-   React 18
+-   TypeScript
+-   Vite
+-   Tailwind CSS
+-   Framer Motion
+-   Recharts
+
+## Database
+
+-   MySQL 8
+-   H2 (Testing)
+
+## Security
+
+-   JWT (Access + Refresh Tokens)
+-   BCrypt Password Hashing
+
+## Testing
+
+-   JUnit 5
+-   Mockito
+-   AssertJ
+
+## Deployment
+
+-   Docker
+-   Railway
+
+------------------------------------------------------------------------
+
+# 📂 Project Structure
+
+``` text
+ReleaseFlow
+│
+├── frontend/
+├── src/
+├── Dockerfile
+├── railway.toml
+├── DEPLOYMENT.md
+├── pom.xml
+├── README.md
+└── assets/
+    ├── banner.png
+    ├── architecture.png
+    ├── workflow.png
+    └── screenshots/
+```
+
+------------------------------------------------------------------------
+
+# 🚀 Getting Started
+
+## Clone Repository
+
+``` bash
+git clone https://github.com/mahakyadav13-code/Release-Flow.git
+```
+
+## Backend
+
+``` bash
+./mvnw spring-boot:run
+```
+
+## Frontend
+
+``` bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Vite serves on http://localhost:5173 and proxies `/api/**` to the backend.
+Backend: `http://localhost:8080`
 
-## Endpoints
+Frontend: `http://localhost:5173`
 
-| URL                                | What                              |
-|------------------------------------|-----------------------------------|
-| `http://localhost:5173/`           | Public landing page               |
-| `http://localhost:5173/login`      | Sign in                           |
-| `http://localhost:5173/register`   | Create organization (first user becomes ADMIN) |
-| `http://localhost:5173/dashboard`  | Authenticated app shell           |
-| `http://localhost:8080/swagger-ui.html` | OpenAPI explorer with `bearerAuth` security scheme |
-| `http://localhost:8080/v3/api-docs` | OpenAPI JSON                     |
+------------------------------------------------------------------------
 
-## Configuration
+# 📡 API Documentation
 
-Configuration uses the `releaseflow.*` namespace plus standard Spring keys.
-Override any of these via environment variables (the defaults work for local
-dev):
+Swagger UI
 
-| Variable                  | Default                                 |
-|---------------------------|-----------------------------------------|
-| `DB_URL`                  | `jdbc:mysql://localhost:3306/releaseflow?...` |
-| `DB_USERNAME`             | `root`                                  |
-| `DB_PASSWORD`             | (required — supply via env or local `.env`)        |
-| `JWT_SECRET`              | (insecure dev default — must override in prod) |
-| `JWT_ACCESS_EXP`          | `3600000` (1h)                          |
-| `JWT_REFRESH_EXP`         | `604800000` (7d)                        |
-| `OPENAPI_SERVER_URL`      | `http://localhost:8080`                 |
-| `PORT`                    | `8080`                                  |
+    http://localhost:8080/swagger-ui.html
 
-The frontend stores tokens under `releaseflow.token`, `releaseflow.refresh`,
-`releaseflow.user`. UI state lives under `releaseflow.theme`,
-`releaseflow.sidebar.collapsed`, `releaseflow.search`. A one-time auto-migration
-copies any legacy `miniarm.*` keys to the new namespace and removes the old
-ones.
+OpenAPI JSON
 
-## Tests
+    http://localhost:8080/v3/api-docs
 
-```powershell
-.\mvnw.cmd test
+------------------------------------------------------------------------
+
+# 🧪 Testing
+
+Run all tests
+
+``` bash
+./mvnw test
 ```
 
-26 service-layer unit tests (Mockito) covering auth, deployment lifecycle and
-state transitions, rollback flow, environment CRUD, and tenant isolation. Tests
-run against H2 (test scope dependency).
+Includes service-layer tests for:
 
-## Deployment
+-   Authentication
+-   Release Lifecycle
+-   Rollback Flow
+-   Environment CRUD
+-   Tenant Isolation
 
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for the full Railway + Docker walkthrough.
+------------------------------------------------------------------------
 
-## License
+# 📸 Screenshots
 
-MIT.
+Add screenshots inside:
+
+``` text
+assets/screenshots/
+```
+
+Recommended:
+
+-   Landing Page
+-   Login
+-   Register
+-   Dashboard
+-   Release Management
+-   Environment Management
+-   Analytics
+-   Swagger UI
+
+------------------------------------------------------------------------
+
+# 🗺 Roadmap
+
+-   ✅ Release Lifecycle
+-   ✅ JWT Authentication
+-   ✅ RBAC
+-   ✅ Dashboard
+-   ✅ Docker
+-   ✅ Railway Deployment
+-   ⏳ CI/CD Integration
+-   ⏳ Kubernetes Support
+-   ⏳ Slack Notifications
+-   ⏳ Email Notifications
+-   ⏳ GitHub Integration
+-   ⏳ AI Release Risk Analysis
+
+------------------------------------------------------------------------
+
+# 🤝 Contributing
+
+1.  Fork the repository
+2.  Create a feature branch
+3.  Commit your changes
+4.  Push your branch
+5.  Open a Pull Request
+
+------------------------------------------------------------------------
+
+# 📄 License
+
+Licensed under the MIT License.
+
+------------------------------------------------------------------------
+
+# 👩‍💻 Developer
+
+## Mahak Yadav
+
+Computer Science Engineering Student
+
+### Areas of Interest
+
+-   Java & Spring Boot
+-   Full Stack Development
+-   Software Architecture
+-   DevOps
+-   Cloud Deployment
+-   Enterprise Applications
+
+------------------------------------------------------------------------
+
+::: {align="center"}
+## ⭐ ReleaseFlow
+
+**Enterprise Release Management Platform**
+
+Secure • Reliable • Scalable
+
+If you found this project useful, please consider giving it a ⭐.
+:::
